@@ -4,20 +4,55 @@ All URIs are relative to *https://farlook.invalid*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**auth_status**](FarlookApi.md#auth_status) | **GET** /v1/auth/status | Check your API key
 [**batch_extract**](FarlookApi.md#batch_extract) | **POST** /v1/batch-extract | Extract a list of public pages
 [**cancel_job**](FarlookApi.md#cancel_job) | **POST** /v1/jobs/{id}/cancel | Cancel a job
+[**contents**](FarlookApi.md#contents) | **POST** /v1/contents | Read archived pages
 [**crawl**](FarlookApi.md#crawl) | **POST** /v1/crawl | Read a bounded set of site pages
+[**create_monitor**](FarlookApi.md#create_monitor) | **POST** /v1/monitors | Schedule page or site checks
 [**extract**](FarlookApi.md#extract) | **POST** /v1/extract | Turn a page into readable content
+[**get_monitor**](FarlookApi.md#get_monitor) | **GET** /v1/monitors/{id} | Inspect a monitor and its pages
 [**job**](FarlookApi.md#job) | **GET** /v1/jobs/{id} | Get a job and its result
 [**jobs**](FarlookApi.md#jobs) | **GET** /v1/jobs | List background jobs
 [**logs**](FarlookApi.md#logs) | **GET** /v1/logs | List request logs
 [**map**](FarlookApi.md#map) | **POST** /v1/map | Discover page and sitemap URLs
+[**monitor_history**](FarlookApi.md#monitor_history) | **GET** /v1/monitors/{id}/history | Read change history and alert status
+[**monitors**](FarlookApi.md#monitors) | **GET** /v1/monitors | List workspace monitors
 [**register_webhook**](FarlookApi.md#register_webhook) | **POST** /v1/jobs/{id}/webhook | Register a completion webhook
 [**research**](FarlookApi.md#research) | **POST** /v1/research | Generate a source-linked report
+[**rewind**](FarlookApi.md#rewind) | **POST** /v1/rewind | Inspect page history
 [**search**](FarlookApi.md#search) | **POST** /v1/search | Find pages across the web
+[**stop_monitor**](FarlookApi.md#stop_monitor) | **DELETE** /v1/monitors/{id} | Stop a monitor and delete its history
 [**usage**](FarlookApi.md#usage) | **GET** /v1/usage | Read your workspace balance
 [**webhook_status**](FarlookApi.md#webhook_status) | **GET** /v1/jobs/{id}/webhook | Read webhook delivery status
 
+
+
+## auth_status
+
+> models::AuthStatus200Response auth_status()
+Check your API key
+
+Verify an active workspace API key and list its permissions. Credits are null without the usage scope.
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**models::AuthStatus200Response**](auth_status_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## batch_extract
@@ -81,6 +116,37 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## contents
+
+> models::Contents200Response contents(contents_request, idempotency_key)
+Read archived pages
+
+Read up to ten known URLs by a UTC cutoff. Normalized duplicates count once. Check statuses for missing pages. Never contacts the live site. All plans use the same credit rates. The maximum cost is reserved upfront. Missing pages are free. Local fallbacks have no AI surcharge. See usage.credits for the final cost.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**contents_request** | [**ContentsRequest**](ContentsRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | Use a unique key per logical operation and reuse it for retries with identical input. |  |
+
+### Return type
+
+[**models::Contents200Response**](contents_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## crawl
 
 > models::Map202Response crawl(crawl_request, idempotency_key)
@@ -112,12 +178,42 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## create_monitor
+
+> models::CreateMonitor201Response create_monitor(create_monitor_request)
+Schedule page or site checks
+
+Create up to 10 schedules per workspace. Identical settings return the existing monitor. Failed checks are free.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_monitor_request** | [**CreateMonitorRequest**](CreateMonitorRequest.md) |  | [required] |
+
+### Return type
+
+[**models::CreateMonitor201Response**](create_monitor_201_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## extract
 
 > models::Extract200Response extract(extract_request, idempotency_key)
 Turn a page into readable content
 
-Fetches one public HTML page and extracts its main content. Optional schema requests structured JSON from the configured model. No JavaScript rendering, browser interactions, PDF/OCR or external-provider fallback.
+Extracts a public page or supported document, including PDFs with a text layer. A configured renderer can retry dynamic pages. Optional schema requests structured JSON after extraction. Browser actions and OCR are unavailable. Set snapshotAsOf for archive-only extraction with optional summary and highlights. All plans use the same credit rates. The maximum cost is reserved upfront. Missing pages are free. Local fallbacks have no AI surcharge. See usage.credits for the final cost.
 
 ### Parameters
 
@@ -138,6 +234,36 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_monitor
+
+> models::GetMonitor200Response get_monitor(id)
+Inspect a monitor and its pages
+
+Read the latest status, alert channels and discovered page schedules for a workspace monitor.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** | Monitor ID returned by creation or listing. | [required] |
+
+### Return type
+
+[**models::GetMonitor200Response**](get_monitor_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -270,6 +396,64 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## monitor_history
+
+> models::MonitorHistory200Response monitor_history(id, before)
+Read change history and alert status
+
+Read up to 50 changes per page from the last 365 days, newest first. Use next_before for older changes.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** | Monitor ID returned by creation or listing. | [required] |
+**before** | Option<**i32**> | Exclusive cursor from next_before. |  |
+
+### Return type
+
+[**models::MonitorHistory200Response**](monitor_history_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## monitors
+
+> models::Monitors200Response monitors()
+List workspace monitors
+
+Read schedules and their latest check status, ordered by URL.
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**models::Monitors200Response**](monitors_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## register_webhook
 
 > models::WebhookStatus200Response register_webhook(id, register_webhook_request, idempotency_key)
@@ -307,7 +491,7 @@ Name | Type | Description  | Required | Notes
 > models::Map202Response research(research_request, idempotency_key)
 Generate a source-linked report
 
-Searches for up to 10 source URLs for mini or 20 for pro, then extracts their main text before report generation. The maximum is reserved upfront; unused credits are returned after settlement. Up to four extractions run concurrently within a 120-second source budget. Failed sources are excluded and listed in source_errors; if none succeed, the job fails and its reservation is refunded. The model receives at most 6,000 characters per successful page. evidence_type is extracted_pages. Citation identifiers are checked; this is not independent fact verification or iterative research.
+Searches for up to 10 source URLs in either mode, then extracts their main text before report generation. The maximum is reserved upfront; unused credits are returned after settlement. Up to four extractions run concurrently within a 120-second source budget. Failed sources are excluded and listed in source_errors; if none succeed, the job fails and its reservation is refunded. The model receives at most 6,000 characters per successful page. evidence_type is extracted_pages. Citation identifiers are checked; this is not independent fact verification or iterative research.
 
 ### Parameters
 
@@ -333,12 +517,43 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## rewind
+
+> models::Rewind200Response rewind(rewind_request, idempotency_key)
+Inspect page history
+
+Read one archived URL with snapshotAsOf. For diff add compareAsOf and formats [\"diff\"]. For recent capture dates use formats [\"timeline\"] alone. Coverage is limited to the three latest eligible collections per cutoff. All plans use the same credit rates. The maximum cost is reserved upfront. Missing pages are free. Local fallbacks have no AI surcharge. See usage.credits for the final cost.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**rewind_request** | [**RewindRequest**](RewindRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | Use a unique key per logical operation and reuse it for retries with identical input. |  |
+
+### Return type
+
+[**models::Rewind200Response**](rewind_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## search
 
 > models::Search200Response search(search_request, idempotency_key)
 Find pages across the web
 
-Returns ranked search results and formatted search excerpts. Basic and advanced use the same backend. Requested results are billed in blocks of ten.
+Returns up to 10 ranked search results and formatted excerpts. Basic and advanced use the same backend and price.
 
 ### Parameters
 
@@ -359,6 +574,36 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## stop_monitor
+
+> models::StopMonitor200Response stop_monitor(id)
+Stop a monitor and delete its history
+
+Permanently delete the schedule, snapshots, history and pending notifications.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** | Monitor ID returned by creation or listing. | [required] |
+
+### Return type
+
+[**models::StopMonitor200Response**](stop_monitor_200_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
