@@ -67,6 +67,17 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 | [Track delivery](https://farlook.dev/docs/register-webhook) | `register_webhook` · `webhook_status` | Webhook delivery status |
 | [Check usage](https://farlook.dev/docs/usage) | `usage` · `logs` | Balance and request history |
 
+## Farlook Data
+
+See the client reference for `data_categories`, `data_platforms`, `data_platform`, `data_methods`, `data_method`, `data_call`. Pass platform and method separately, with the method input as a JSON object.
+
+The [catalog](https://farlook.dev/docs/data) is free to read and filtered by your key's
+permissions (for example `social`). Inspect `available`, `price` and `input_schema`
+before calling a method. Each call returns one page and may spend credits.
+For the next page, keep the input, add `cursor` from `pagination.next_cursor` and
+use a new idempotency key. Reuse a key only for retries of identical input.
+Catalog cursors belong to the original list and filters.
+
 ## Read a past version
 
 With the `extract` scope, pass `snapshotAsOf` (for example, `2025-01-01`) to

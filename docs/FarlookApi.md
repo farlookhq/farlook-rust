@@ -10,6 +10,12 @@ Method | HTTP request | Description
 [**contents**](FarlookApi.md#contents) | **POST** /v1/contents | Read archived pages
 [**crawl**](FarlookApi.md#crawl) | **POST** /v1/crawl | Read a bounded set of site pages
 [**create_monitor**](FarlookApi.md#create_monitor) | **POST** /v1/monitors | Schedule page or site checks
+[**data_call**](FarlookApi.md#data_call) | **POST** /v1/data/{platform}/{method} | Call a Farlook Data method
+[**data_categories**](FarlookApi.md#data_categories) | **GET** /v1/data/categories | Read Data categories
+[**data_method**](FarlookApi.md#data_method) | **GET** /v1/data/methods/{platform}/{method} | Read Data method
+[**data_methods**](FarlookApi.md#data_methods) | **GET** /v1/data/methods | Read Data methods
+[**data_platform**](FarlookApi.md#data_platform) | **GET** /v1/data/platforms/{platform} | Read Data platform
+[**data_platforms**](FarlookApi.md#data_platforms) | **GET** /v1/data/platforms | Read Data platforms
 [**extract**](FarlookApi.md#extract) | **POST** /v1/extract | Turn a page into readable content
 [**get_monitor**](FarlookApi.md#get_monitor) | **GET** /v1/monitors/{id} | Inspect a monitor and its pages
 [**job**](FarlookApi.md#job) | **GET** /v1/jobs/{id} | Get a job and its result
@@ -203,6 +209,202 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## data_call
+
+> std::collections::HashMap<String, serde_json::Value> data_call(platform, method, request_body, idempotency_key)
+Call a Farlook Data method
+
+Check the scope and availability in GET /v1/data/methods/{platform}/{method}. Only methods marked Available accept live requests. Start allows 50 successful Social requests per workspace per UTC month, including pages. Reuse cursors with the same input. Replays outside the permitted retention period return 409.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**platform** | **String** | Platform identifier, e.g. twitter. | [required] |
+**method** | **String** | Method identifier, e.g. profile. | [required] |
+**request_body** | [**std::collections::HashMap<String, serde_json::Value>**](serde_json::Value.md) |  | [required] |
+**idempotency_key** | Option<**String**> | Use a unique key per logical operation and reuse it for retries with identical input. |  |
+
+### Return type
+
+[**std::collections::HashMap<String, serde_json::Value>**](serde_json::Value.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## data_categories
+
+> std::collections::HashMap<String, serde_json::Value> data_categories(category, platform, q, limit, cursor)
+Read Data categories
+
+List the categories visible to this key. Filter by category, platform or search text.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**category** | Option<**String**> | Catalog category. |  |
+**platform** | Option<**String**> | Catalog platform. |  |
+**q** | Option<**String**> | Catalog q. |  |
+**limit** | Option<**i32**> | Catalog limit. |  |
+**cursor** | Option<**String**> | Catalog cursor. |  |
+
+### Return type
+
+[**std::collections::HashMap<String, serde_json::Value>**](serde_json::Value.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## data_method
+
+> std::collections::HashMap<String, serde_json::Value> data_method(platform, method)
+Read Data method
+
+Inspect the input and output schemas, page price, limits and examples for one method.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**platform** | **String** | Platform identifier. | [required] |
+**method** | **String** | Method identifier. | [required] |
+
+### Return type
+
+[**std::collections::HashMap<String, serde_json::Value>**](serde_json::Value.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## data_methods
+
+> std::collections::HashMap<String, serde_json::Value> data_methods(category, platform, q, limit, cursor)
+Read Data methods
+
+Browse method IDs, prices and delivery status. Planned Social schemas may change before release and have no published price. Only verified entries are available.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**category** | Option<**String**> | Catalog category. |  |
+**platform** | Option<**String**> | Catalog platform. |  |
+**q** | Option<**String**> | Catalog q. |  |
+**limit** | Option<**i32**> | Catalog limit. |  |
+**cursor** | Option<**String**> | Catalog cursor. |  |
+
+### Return type
+
+[**std::collections::HashMap<String, serde_json::Value>**](serde_json::Value.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## data_platform
+
+> std::collections::HashMap<String, serde_json::Value> data_platform(platform)
+Read Data platform
+
+Look up a platform and its category identifiers. Use the platform filter to list its methods.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**platform** | **String** | Platform identifier. | [required] |
+
+### Return type
+
+[**std::collections::HashMap<String, serde_json::Value>**](serde_json::Value.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## data_platforms
+
+> std::collections::HashMap<String, serde_json::Value> data_platforms(category, platform, q, limit, cursor)
+Read Data platforms
+
+Find platforms by name or identifier.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**category** | Option<**String**> | Catalog category. |  |
+**platform** | Option<**String**> | Catalog platform. |  |
+**q** | Option<**String**> | Catalog q. |  |
+**limit** | Option<**i32**> | Catalog limit. |  |
+**cursor** | Option<**String**> | Catalog cursor. |  |
+
+### Return type
+
+[**std::collections::HashMap<String, serde_json::Value>**](serde_json::Value.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

@@ -1,6 +1,6 @@
 [package]
 name = "farlook-sdk"
-version = "0.2.0"
+version = "0.3.0"
 authors = ["Farlook"]
 description = "Rust client for Farlook web search, extraction, crawling and monitoring"
 homepage = "https://farlook.dev"
